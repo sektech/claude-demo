@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProductController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">spring-crud-api</a> &gt; <a href="index.source.html" class="el_package">com.example.crud.controller</a> &gt; <span class="el_source">ProductController.java</span></div><h1>ProductController.java</h1><pre class="source lang-java linenums">package com.example.crud.controller;
+
+import com.example.crud.model.Product;
+import com.example.crud.service.ProductService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/products&quot;)
+@Tag(name = &quot;Products&quot;, description = &quot;CRUD operations for products&quot;)
+public class ProductController {
+
+    private final ProductService service;
+
+<span class="fc" id="L24">    public ProductController(ProductService service) {</span>
+<span class="fc" id="L25">        this.service = service;</span>
+<span class="fc" id="L26">    }</span>
+
+    @Operation(summary = &quot;Get all products&quot;)
+    @GetMapping
+    public List&lt;Product&gt; getAll() {
+<span class="fc" id="L31">        return service.getAll();</span>
+    }
+
+    @Operation(summary = &quot;Get a product by ID&quot;)
+    @ApiResponses({
+        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Product found&quot;),
+        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Product not found&quot;)
+    })
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Product&gt; getById(
+            @Parameter(description = &quot;Product ID&quot;) @PathVariable Long id) {
+<span class="nc" id="L42">        return ResponseEntity.ok(service.getById(id));</span>
+    }
+
+    @Operation(summary = &quot;Create a new product&quot;)
+    @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Product created&quot;)
+    @PostMapping
+    public ResponseEntity&lt;Product&gt; create(@Valid @RequestBody Product product) {
+<span class="fc" id="L49">        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(product));</span>
+    }
+
+    @Operation(summary = &quot;Update an existing product&quot;)
+    @ApiResponses({
+        @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Product updated&quot;),
+        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Product not found&quot;)
+    })
+    @PutMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Product&gt; update(
+            @Parameter(description = &quot;Product ID&quot;) @PathVariable Long id,
+            @Valid @RequestBody Product product) {
+<span class="fc" id="L61">        return ResponseEntity.ok(service.update(id, product));</span>
+    }
+
+    @Operation(summary = &quot;Delete a product&quot;)
+    @ApiResponses({
+        @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Product deleted&quot;),
+        @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Product not found&quot;)
+    })
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; delete(
+            @Parameter(description = &quot;Product ID&quot;) @PathVariable Long id) {
+<span class="fc" id="L72">        service.delete(id);</span>
+<span class="fc" id="L73">        return ResponseEntity.noContent().build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
